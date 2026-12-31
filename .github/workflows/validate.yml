@@ -1,0 +1,41 @@
+name: Validate library
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Syntax check TOC-listed Lua files
+        run: |
+          set -e
+          for file in $(grep -E '^[^#[:space:]].*\.lua[[:space:]]*$' LibForeverGear.toc); do
+            echo "luac5.1 -p $file"
+            luac5.1 -p "$file"
+          done
+
+      - name: Run Lua 5.1 library tests
+        run: lua5.1 tests/test_library.lua
+
+      - name: Run Python tool tests
+        run: python3 -m unittest discover -s tools -p "test_*.py" -v
+
+      - name: Build and verify runtime package
+        run: python3 tools/package.py

@@ -1,0 +1,23 @@
+## Interface: 16001
+## Title: LibForeverGear
+## Notes: Embedded gear, consumable, and race data with scoring helpers for WoW Forever addons.
+## Author: Chris Bunting
+## Version: 0.2.2
+## X-Category: Library
+
+Core.lua
+Data/Races.lua
+Data/Class_1_Warrior.lua
+Data/Class_2_Paladin.lua
+Data/Class_3_Hunter.lua
+Data/Class_4_Rogue.lua
+Data/Class_5_Priest.lua
+Data/Class_7_Shaman.lua
+Data/Class_8_Mage.lua
+Data/Class_9_Warlock.lua
+Data/Class_11_Druid.lua
+Data/Weights.lua
+Data/Consumables.lua
+
+Live.lua
+Evidence.lua
