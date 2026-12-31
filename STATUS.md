@@ -29,7 +29,16 @@ The installed copy at the start of this documentation pass matched source 0.2.2 
 
 ## Repository and CI
 
-_To be completed after the first push and GitHub Actions run._
+| Fact | Value |
+| --- | --- |
+| Repository | https://github.com/cbuntingde/LibForeverGear (public, default branch `main`) |
+| About description | "Embedded gear, consumable and race data with shared scoring helpers for World of Warcraft: Forever 1.60.1 addons (Interface 16001)." |
+| Topics | `addon`, `gear-data`, `interface-16001`, `library`, `lua`, `lua51`, `world-of-warcraft`, `wow-addon`, `wow-forever` |
+| Homepage URL | Not set (empty) |
+| Initial commit | `def717b` — documentation baseline, tests and packager |
+| GitHub Actions — Validate library | Pass on `main` (verified run 52977289494 for the initial commit, 2026-12-31): syntax check, Lua 5.1 tests, Python tool tests and package build all succeeded; every push re-runs the same workflow |
+
+No GitHub release, tag or attached package has been published. The runtime ZIP in `dist/` is a local build and is ignored by Git; `CHANGELOG.md` entries describe source history, not published releases.
 
 ## Pending work and blockers
 
